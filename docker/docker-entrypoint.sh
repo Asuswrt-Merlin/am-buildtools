@@ -22,4 +22,10 @@ LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/toolchains/crosstools-arm-gcc-9.2-linux-4.
 
 export PATH LD_LIBRARY_PATH
 
+# No usable HOME (UID missing from /etc/passwd: Docker then sets it to /)
+if [ -z "$HOME" ] || [ "$HOME" = / ]; then
+    export HOME=/tmp/home
+    mkdir -p "$HOME"
+fi
+
 exec "$@"
