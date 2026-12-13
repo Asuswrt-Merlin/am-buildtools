@@ -7,6 +7,8 @@ ARG DEBIAN_FRONTEND=noninteractive
 ARG TZ=UTC
 ENV TZ=${TZ}
 ENV SHELL=/bin/bash
+# The web UI dictionary tool garbles non-ASCII language names without a UTF-8 locale
+ENV LANG=C.UTF-8
 
 # Build dependencies
 RUN apt-get update && \
